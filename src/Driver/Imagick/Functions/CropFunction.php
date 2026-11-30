@@ -11,15 +11,19 @@ class CropFunction implements FunctionInterface
 {
     public function execute(ImageInterface $image, mixed ...$arguments): mixed
     {
-        $size = $image->getSize();
-
         $left = $arguments[0];
         $top = $arguments[1];
         $width = $arguments[2];
         $height = $arguments[3];
 
+        if ($left === null && $top === null) {
+            return $image;
+        }
+
+        $size = $image->getSize();
+
         switch ($left) {
-            case X::LEFT;
+            case X::LEFT:
                 $left = 0;
                 break;
             case X::RIGHT:
@@ -28,6 +32,9 @@ class CropFunction implements FunctionInterface
             case X::CENTER:
                 $left = round(($size[0] - $width) / 2);
                 break;
+            case null:
+                $left = 0;
+                $width = $size[0];
             default:
                 $left = intval($left);
         }
@@ -42,7 +49,7 @@ class CropFunction implements FunctionInterface
         }
 
         switch ($top) {
-            case Y::TOP;
+            case Y::TOP:
                 $top = 0;
                 break;
             case Y::BOTTOM:
@@ -51,6 +58,9 @@ class CropFunction implements FunctionInterface
             case Y::CENTER:
                 $top = round(($size[1] - $height) / 2);
                 break;
+            case null:
+                $top = 0;
+                $height = $size[1];
             default:
                 $top = intval($top);
         }
@@ -68,7 +78,10 @@ class CropFunction implements FunctionInterface
             throw new InvalidArgumentException('Crop dimensions are invalid.');
         }
 
-        $image->getHandle()->cropImage($width, $height, $left, $top);
+        $imageHandle = $image->getHandle();
+
+        $imageHandle->cropImage($width, $height, $left, $top);
+        $imageHandle->setImagePage(0, 0, 0, 0);
 
         return $image;
     }

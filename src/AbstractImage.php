@@ -53,6 +53,15 @@ abstract class AbstractImage implements ImageInterface
         return $this;
     }
 
+    public function getFile(): ?string
+    {
+        return $this->file;
+    }
+    public function setFile(?string $value): static
+    {
+        $this->file = $value;
+    }
+
     public function open(string $file): static
     {
         if (!file_exists($file)) {
@@ -61,8 +70,8 @@ abstract class AbstractImage implements ImageInterface
 
         $this->file = $file;
 
-        $mimeType = mime_content_type($file);
-        $imageFormat = ImageFormat::fromMimeType($mimeType);
+        $mediaType = mime_content_type($file);
+        $imageFormat = ImageFormat::fromMediaType($mediaType);
 
         $this->setImageFormat($imageFormat);
 
@@ -102,6 +111,12 @@ abstract class AbstractImage implements ImageInterface
         return $this;
     }
 
+    public function getBlob(): string
+    {
+        $imageFormat = $this->getImageFormat();
+        return $this->encode($imageFormat);
+    }
+
     public function close(): static
     {
         $this->setHandle(null);
@@ -125,9 +140,9 @@ abstract class AbstractImage implements ImageInterface
         return $this;
     }
 
-    public function getMimeType(): string
+    public function getMediaType(): string
     {
-        return $this->imageFormat->getMimeType();
+        return $this->imageFormat->getMediaType();
     }
 
     public function getQuality(): int
@@ -216,7 +231,7 @@ abstract class AbstractImage implements ImageInterface
         return $this->executeFunction('Flip', $direction);
     }
 
-    public function crop(int|X $x, int|Y $y, int $width, int $height): static
+    public function crop(null|int|X $x, null|int|Y $y, int $width, int $height): static
     {
         return $this->executeFunction('Crop', $x, $y, $width, $height);
     }
@@ -249,6 +264,21 @@ abstract class AbstractImage implements ImageInterface
     ): static
     {
         return $this->executeFunction('Overlay', $x, $y, $image);
+    }
+
+    public function orientate(): static
+    {
+        return $this->executeFunction('Orientate');
+    }
+
+    public function strip(): static
+    {
+        return $this->executeFunction('Strip');
+    }
+
+    public function background(Color $background): static
+    {
+        return $this->executeFunction('Background', $background);
     }
 
     public function __call(string $name, array $arguments): mixed

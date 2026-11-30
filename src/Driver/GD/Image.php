@@ -2,12 +2,25 @@
 namespace Pyncer\Image\Driver\GD;
 
 use Pyncer\Image\Color;
+use Pyncer\Image\Driver;
+use Pyncer\Image\IccProfile;
 use Pyncer\Image\Exception\UnsupportedFormatException;
 use Pyncer\Image\AbstractImage;
 use Pyncer\Image\ImageFormat;
 
 class Image extends AbstractImage
 {
+    private ?IccProfile $iccProfile = null;
+
+    public function __construct(protected Driver $driver)
+    {
+        parent::__construct($driver);
+
+        $this->iccProfile = new IccProfile(
+            $driver->getString('exiftool', 'exiftool')
+        );
+    }
+
     public function new(
         int $width,
         int $height,
@@ -40,6 +53,26 @@ class Image extends AbstractImage
         return $this;
     }
 
+    public function open(string $file): static
+    {
+        parent::open($file);
+
+        $this->iccProfile->loadProfile($this->getFile());
+
+        return $this;
+    }
+
+    public function save(?string $file = null): static
+    {
+        parent::save($file);
+
+        if ($this->iccProfile->getProfile() !== null) {
+            $this->iccProfile->saveProfile($this->getFile());
+        }
+
+        return $this;
+    }
+
     protected function initializeHandle(
         string $file,
         ImageFormat $imageFormat
@@ -58,7 +91,7 @@ class Image extends AbstractImage
                 return imagecreatefromavif($file);
         }
 
-        throw new UnsupportedFormatException($imageFormat->getMimeType());
+        throw new UnsupportedFormatException($imageFormat->getMediaType());
     }
 
     protected function encode(ImageFormat $imageFormat): mixed
@@ -76,12 +109,12 @@ class Image extends AbstractImage
                 return $this->encodeAvif();
         }
 
-        throw new UnsupportedFormatException($imageFormat->getMimeType());
+        throw new UnsupportedFormatException($imageFormat->getMediaType());
     }
 
     protected function encodeJpeg(): mixed
     {
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'gd_jpeg_quality',
             $this->getQuality()
         );
@@ -100,7 +133,7 @@ class Image extends AbstractImage
         imagealphablending($handle, false);
         imagesavealpha($handle, true);
 
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'gd_png_quality',
             9
         );
@@ -121,7 +154,7 @@ class Image extends AbstractImage
         imagealphablending($handle, false);
         imagesavealpha($handle, true);
 
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'gd_webp_quality',
             $this->getQuality()
         );
@@ -140,12 +173,12 @@ class Image extends AbstractImage
         imagealphablending($handle, false);
         imagesavealpha($handle, true);
 
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'gd_avif_quality',
             $this->getQuality()
         );
 
-        $speed = $this->getDriver()->getParam(
+        $speed = $this->getDriver()->getInt(
             'gd_avif_speed',
             $this->getSpeed()
         );

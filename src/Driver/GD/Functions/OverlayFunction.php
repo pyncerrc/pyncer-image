@@ -19,7 +19,7 @@ class OverlayFunction implements FunctionInterface
         }
 
         switch ($x) {
-            case X::LEFT;
+            case X::LEFT:
                 $x = 0;
                 break;
             case X::RIGHT:
@@ -33,7 +33,7 @@ class OverlayFunction implements FunctionInterface
         }
 
         switch ($y) {
-            case Y::TOP;
+            case Y::TOP:
                 $y = 0;
                 break;
             case Y::BOTTOM:

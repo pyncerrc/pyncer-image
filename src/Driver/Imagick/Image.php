@@ -63,7 +63,7 @@ class Image extends AbstractImage
                 return new Imagick($file);
         }
 
-        throw new UnsupportedFormatException($imageFormat->getMimeType());
+        throw new UnsupportedFormatException($imageFormat->getMediaType());
     }
 
     protected function encode(ImageFormat $imageFormat): mixed
@@ -81,7 +81,7 @@ class Image extends AbstractImage
                 return $this->encodeAvif();
         }
 
-        throw new UnsupportedFormatException($imageFormat->getMimeType());
+        throw new UnsupportedFormatException($imageFormat->getMediaType());
     }
 
     protected function encodeJpeg(): mixed
@@ -91,17 +91,18 @@ class Image extends AbstractImage
         $handle->setImageFormat('JPEG');
 
         // Compression type
-        $compression = $this->getDriver()->getParam(
+        $compression = $this->getDriver()->getInt(
             'imagick_jpeg_image_compression',
             Imagick::COMPRESSION_JPEG
         );
         $handle->setImageCompression($compression);
 
         // Quality
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'imagick_jpeg_image_compression_quality',
             $this->getQuality()
         );
+
         $handle->setImageCompressionQuality($quality);
 
         return $handle->getImageBlob();
@@ -113,21 +114,21 @@ class Image extends AbstractImage
         $handle->setImageFormat('PNG');
 
         // Compression type
-        $compression = $this->getDriver()->getParam(
+        $compression = $this->getDriver()->getInt(
             'imagick_png_image_compression',
             Imagick::COMPRESSION_UNDEFINED
         );
         $handle->setImageCompression($compression);
 
         // Compression level
-        $level= $this->getDriver()->getParam(
+        $level = $this->getDriver()->getInt(
             'imagick_png_compression_level',
             9
         );
         $handle->setOption('png:compression-level', $level);
 
         // Quality
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'imagick_png_image_compression_quality',
             0
         );
@@ -142,17 +143,18 @@ class Image extends AbstractImage
         $handle->setImageFormat('GIF');
 
         // Compression type
-        $compression = $this->getDriver()->getParam(
+        $compression = $this->getDriver()->getInt(
             'imagick_gif_image_compression',
             Imagick::COMPRESSION_LZW
         );
         $handle->setImageCompression($compression);
 
         // Quality
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'imagick_gif_image_compression_quality',
             $this->getQuality()
         );
+
         $handle->setImageCompressionQuality($quality);
 
         return $handle->getImageBlob();
@@ -164,17 +166,18 @@ class Image extends AbstractImage
         $handle->setImageFormat('WEBP');
 
         // Compression type
-        $compression = $this->getDriver()->getParam(
+        $compression = $this->getDriver()->getInt(
             'imagick_webp_image_compression',
             Imagick::COMPRESSION_UNDEFINED
         );
         $handle->setImageCompression($compression);
 
         // Quality
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'imagick_webp_image_compression_quality',
             $this->getQuality()
         );
+
         $handle->setImageCompressionQuality($quality);
 
         return $handle->getImageBlob();
@@ -186,17 +189,18 @@ class Image extends AbstractImage
         $handle->setImageFormat('AVIF');
 
         // Compression type
-        $compression = $this->getDriver()->getParam(
+        $compression = $this->getDriver()->getInt(
             'imagick_avif_image_compression',
             Imagick::COMPRESSION_UNDEFINED
         );
         $handle->setImageCompression($compression);
 
         // Quality
-        $quality = $this->getDriver()->getParam(
+        $quality = $this->getDriver()->getInt(
             'imagick_avif_image_compression_quality',
             $this->getQuality()
         );
+
         $handle->setImageCompressionQuality($quality);
 
         return $handle->getImageBlob();

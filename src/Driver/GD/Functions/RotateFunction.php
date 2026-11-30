@@ -1,6 +1,7 @@
 <?php
 namespace Pyncer\Image\Driver\GD\Functions;
 
+use Pyncer\Image\Color;
 use Pyncer\Image\FunctionInterface;
 use Pyncer\Image\ImageInterface;
 
@@ -13,7 +14,11 @@ class RotateFunction implements FunctionInterface
 		    $angle = 360 + $angle;
         }
 
-        $background = $arguments[1];
+        $background = $arguments[1] ?? null;
+
+        if ($background === null) {
+            $background = new Color();
+        }
 
         if ($angle !== 0) {
             $imageHandle = $image->getHandle();

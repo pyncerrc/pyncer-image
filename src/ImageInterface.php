@@ -19,6 +19,9 @@ interface ImageInterface
     public function getHandle(): ?object;
     public function setHandle(?object $value): static;
 
+    public function getFile(): ?string;
+    public function setFile(?string $value): static;
+
     public function open(string $file): static;
     public function new(
         int $width,
@@ -31,7 +34,7 @@ interface ImageInterface
     public function getImageFormat(): ImageFormat;
     public function setImageFormat(ImageFormat $value): static;
 
-    public function getMimeType(): string;
+    public function getMediaType(): string;
 
     public function getQuality(): int;
     public function setQuality(int $value): static;
@@ -62,7 +65,7 @@ interface ImageInterface
 
     public function flip(Direction $direction = Direction::HORIZONTAL): static;
 
-    public function crop(int|X $x, int|Y $y, int $width, int $height): static;
+    public function crop(null|int|X $x, null|int|Y $y, int $width, int $height): static;
 
     public function resizeCanvas(
         int|X $x,
@@ -81,6 +84,12 @@ interface ImageInterface
         int|Y $y,
         string|ImageInterface $image
     ): static;
+
+    public function orientate(): static;
+
+    public function strip(): static;
+
+    public function background(Color $background): static;
 
     public function functions(string $function): FunctionInterface;
 }

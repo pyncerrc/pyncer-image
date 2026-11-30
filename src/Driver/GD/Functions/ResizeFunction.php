@@ -1,8 +1,10 @@
 <?php
 namespace Pyncer\Image\Driver\GD\Functions;
 
+use Pyncer\Image\Fit;
 use Pyncer\Image\FunctionInterface;
 use Pyncer\Image\ImageInterface;
+use Pyncer\Image\Scale;
 
 class ResizeFunction implements FunctionInterface
 {
@@ -16,11 +18,11 @@ class ResizeFunction implements FunctionInterface
         $fit = $arguments[2];
         $scale = $arguments[3];
 
-        if ($fit == 'inside' || $fit == 'outside') {
+        if ($fit == Fit::INSIDE || $fit == Fit::OUTSIDE) {
             $rx = $size[0] / $width;
             $ry = $size[1] / $height;
 
-            if ($fit == 'inside') {
+            if ($fit == Fit::INSIDE) {
                 $ratio = ($rx > $ry ? $rx : $ry);
             } else {
                 $ratio = ($rx < $ry ? $rx : $ry);
@@ -30,8 +32,8 @@ class ResizeFunction implements FunctionInterface
             $height = round($size[1] / $ratio);
         }
 
-        if (($scale === 'down' && $width >= $size[0] && $height >= $size[1]) ||
-            ($scale === 'up' && $width <= $size[0] && $height <= $size[1])
+        if (($scale === SCALE::DOWN && $width >= $size[0] && $height >= $size[1]) ||
+            ($scale === SCALE::UP && $width <= $size[0] && $height <= $size[1])
         ) {
             $width = $size[0];
             $height = $size[1];

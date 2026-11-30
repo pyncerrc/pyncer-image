@@ -18,14 +18,14 @@ class ResizeFunction implements FunctionInterface
         $fit = $arguments[2];
         $scale = $arguments[3];
 
-        $filter = $image->getDriver()->getParam(
+        $filter = $image->getDriver()->getInt(
             'imagick_resize_filter',
             Imagick::FILTER_LANCZOS
         );
 
-        $blur = $image->getDriver()->getParam(
+        $blur = $image->getDriver()->getFloat(
             'imagick_resize_blur',
-            1
+            1.0
         );
 
         if ($fit == Fit::INSIDE || $fit == Fit::OUTSIDE) {

@@ -17,7 +17,7 @@ class StripFunction implements FunctionInterface
 
         $imageHandle->stripImage();
 
-        if ($profiles) {
+        if ($profiles['icc'] ?? null) {
             $imageHandle->profileImage('icc', $profiles['icc']);
         }
 

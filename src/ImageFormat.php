@@ -16,18 +16,18 @@ enum ImageFormat: string
         return $this->value;
     }
 
-    public function getMimeType(): string
+    public function getMediaType(): string
     {
         switch ($this) {
-            case static::JPEG;
+            case static::JPEG:
                 return 'image/jpeg';
-            case static::PNG;
+            case static::PNG:
                 return 'image/png';
-            case static::GIF;
+            case static::GIF:
                 return 'image/gif';
-            case static::WEBP;
+            case static::WEBP:
                 return 'image/webp';
-            case static::AVIF;
+            case static::AVIF:
                 return 'image/avif';
         }
     }
@@ -43,12 +43,12 @@ enum ImageFormat: string
         return $imageFormat;
     }
 
-    public static function fromMimeType(string $mimeType): static
+    public static function fromMediaType(string $mediaType): static
     {
-        $imageFormat = static::tryFromMimeType($mimeType);
+        $imageFormat = static::tryFromMediaType($mediaType);
 
         if ($imageFormat === null) {
-            throw new UnsupportedFormatException($mimeType);
+            throw new UnsupportedFormatException($mediaType);
         }
 
         return $imageFormat;
@@ -57,34 +57,34 @@ enum ImageFormat: string
     public static function tryFromExtension(string $extension): ?static
     {
         switch ($extension) {
-            case 'jpeg';
-            case 'jpg';
+            case 'jpeg':
+            case 'jpg':
                 return static::JPEG;
-            case 'png';
+            case 'png':
                 return static::PNG;
-            case 'gif';
+            case 'gif':
                 return static::GIF;
-            case 'webp';
+            case 'webp':
                 return static::WEBP;
-            case 'avif';
+            case 'avif':
                 return static::AVIF;
         }
 
         return null;
     }
 
-    public static function tryFromMimeType(string $mimeType): ?static
+    public static function tryFromMediaType(string $mediaType): ?static
     {
-        switch ($mimeType) {
-            case 'image/jpeg';
+        switch ($mediaType) {
+            case 'image/jpeg':
                 return static::JPEG;
-            case 'image/png';
+            case 'image/png':
                 return static::PNG;
-            case 'image/gif';
+            case 'image/gif':
                 return static::GIF;
-            case 'image/webp';
+            case 'image/webp':
                 return static::WEBP;
-            case 'image/avif';
+            case 'image/avif':
                 return static::AVIF;
         }
 

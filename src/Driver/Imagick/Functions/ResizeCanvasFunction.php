@@ -2,6 +2,7 @@
 namespace Pyncer\Image\Driver\Imagick\Functions;
 
 use Imagick;
+use Pyncer\Image\Color;
 use Pyncer\Image\FunctionInterface;
 use Pyncer\Image\ImageInterface;
 use Pyncer\Image\X;
@@ -18,10 +19,14 @@ class ResizeCanvasFunction implements FunctionInterface
         $top = $arguments[1];
         $width = $arguments[2];
         $height = $arguments[3];
-        $background = $arguments[4];
+        $background = $arguments[4] ?? null;
+
+        if ($background === null) {
+            $background = new Color();
+        }
 
         switch ($left) {
-            case X::LEFT;
+            case X::LEFT:
                 $left = 0;
                 break;
             case X::RIGHT:
@@ -35,7 +40,7 @@ class ResizeCanvasFunction implements FunctionInterface
         }
 
         switch ($top) {
-            case Y::TOP;
+            case Y::TOP:
                 $top = 0;
                 break;
             case Y::BOTTOM:
